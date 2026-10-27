@@ -2450,6 +2450,7 @@ fun SettingScreen(
                         // Kilo translates with no key.
                         isEnable = isHasApiKey || aiProvider == DataStoreManager.AI_PROVIDER_KILO,
                     )
+                    InstrumentalSettingItems(viewModel) // fork only
                 }
             }
             item(key = "spotify") {

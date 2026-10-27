@@ -1885,6 +1885,7 @@ fun NowPlayingBottomSheet(
                             }
                         }
                     }
+                    InstrumentalActionButton(uiState.songUIState.videoId, setSleepTimerEnable) // fork only
                     ActionButton(
                         icon = SimpIcons.Block,
                         text = Res.string.block_song_or_artist,
