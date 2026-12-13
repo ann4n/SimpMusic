@@ -27,7 +27,8 @@ jobs:
       - name: Generate aboutLibraries.json
         run: ./gradlew exportLibraryDefinitions
       - name: Unit test VocalRemover
-        run: ./gradlew :aiService:jvmTest
+        # Test results only, from the local Gradle cache that setup-java keeps (scripts/test-cache.init.gradle.kts)
+        run: ./gradlew --init-script scripts/test-cache.init.gradle.kts --build-cache :aiService:jvmTest
       - name: Build release APK
         run: ./gradlew androidApp:assembleRelease
       - run: ls -la androidApp/build/outputs/apk/release/
