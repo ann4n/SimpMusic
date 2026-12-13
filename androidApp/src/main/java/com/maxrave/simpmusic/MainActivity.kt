@@ -275,7 +275,7 @@ class MainActivity : AppCompatActivity() {
         }
         viewModel.getLocation()
 
-        if (!BuildConfig.DEBUG) viewModel.checkOfficialBuild(packageName, signingCertSha256())
+        // fork only: no official-build check (upstream: checkOfficialBuild against F-Droid's keys); this is Annan's own build, signed with its own key.
         setContent {
             App(viewModel)
         }
