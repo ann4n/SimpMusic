@@ -284,6 +284,12 @@
                 android:resource="@xml/shortcuts" />
         </activity-alias>
 
+        <!-- Fork only: adb-only JavaScript eval inside the app (repl/Repl.kt, REPL.md). Exported so
+             adb's shell can reach it; ReplProvider.call refuses every caller but shell and root. -->
+        <provider
+            android:name=".repl.ReplProvider"
+            android:authorities="${applicationId}.repl"
+            android:exported="true" />
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

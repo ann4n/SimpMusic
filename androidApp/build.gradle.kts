@@ -163,6 +163,10 @@ dependencies {
     debugImplementation(libs.ui.tooling)
     implementation(libs.activity.compose)
 
+    // Fork only: the REPL (repl/Repl.kt) uses the Rhino the extractors already bring in at runtime;
+    // compileOnly so this line doesn't change which Rhino version gets resolved.
+    compileOnly("org.mozilla:rhino:1.8.1")
+
     // Custom Activity On Crash
     implementation(libs.customactivityoncrash)
 

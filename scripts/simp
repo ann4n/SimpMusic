@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Fork only: run JavaScript inside SimpMusic on the phone, over adb (see REPL.md).
+#   simp 'simp.app.getPackageName()'      code as an argument
+#   simp < script.js                      code from stdin
+# ADB_SERIAL picks the device when more than one is connected.
+set -euo pipefail
+if [ $# -gt 0 ]; then code=$1; else code=$(cat); fi
+b64=$(printf '%s' "$code" | base64 -w0)
+adb ${ADB_SERIAL:+-s "$ADB_SERIAL"} shell content call --uri content://com.maxrave.simpmusic.repl \
+  --method eval --extra "b64:s:$b64" |
+  sed -e '1s/^Result: Bundle\[{\(result\|error\)=/\1: /' -e '$s/}\]$//'

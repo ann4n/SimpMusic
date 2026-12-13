@@ -3,7 +3,7 @@
 name: Unsigned release APK (fork CI)
 on:
   push:
-    branches: [ ci-release-v2.0.0 ]
+    branches: [ ci-release-v2.0.0, fork-latest ]
   workflow_dispatch:
 permissions:
   contents: read

@@ -225,3 +225,13 @@
 -dontwarn io.sentry.instrumentation.file.SentryFileOutputStream$Factory
 -dontwarn io.sentry.okhttp.SentryOkHttpEventListener
 -dontwarn io.sentry.okhttp.SentryOkHttpInterceptor
+# Fork only: the REPL (repl/Repl.kt) reaches app code by name through Rhino's reflection, so the
+# app's own classes keep their names and members and aren't merged away (Koin lookups by interface
+# name). Everything else, Compose and the other libraries included, is still optimized by R8: an
+# earlier -dontoptimize here made the whole app noticeably slower (2026-12-13).
+-dontobfuscate
+-keep class com.maxrave.** { *; }
+-keep class org.simpmusic.** { *; }
+# Media3's download manager whole, so the REPL can cap parallel downloads (the app sets 20, which
+# starves streaming while a big download runs; R8 had removed the setter since the app never calls it).
+-keep class androidx.media3.exoplayer.offline.DownloadManager { public *; }
